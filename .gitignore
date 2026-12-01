@@ -1,0 +1,6 @@
+/design-frontend/references/apple/hig/*.md
+!/design-frontend/references/apple/hig/liquid-glass.md
+/apple-design/references/hig/*.md
+!/apple-design/references/hig/liquid-glass.md
+/node_modules/
+/*.tgz

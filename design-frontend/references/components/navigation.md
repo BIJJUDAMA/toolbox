@@ -1,0 +1,7 @@
+# Navigation
+
+List the destinations a person visits repeatedly. Name each with its distinguishing word first, using the vocabulary people see at the destination. Group related links under a predictable label: Billing can contain Invoices, Payment methods, and Plans. Keep the most frequent destination directly reachable. Test labels by asking where someone would go to change a payment method.
+
+Use a consistent leading icon when it helps distinguish categories, a visible text label, and a trailing chevron for expansion. Align labels along one edge and show the active destination independently of hover. Mark the current web destination with `aria-current="page"`. For site navigation use a nav landmark, lists, links, and a disclosure button with synchronized expanded state. Escape closes an open group and returns focus to its trigger. Keep a parent destination and its expand control separately operable when both exist. [WAI disclosure navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
+
+Collapse before translated labels wrap. Carry the current destination into the compact menu. On wide app windows consider a persistent rail or sidebar. For peer panels, a sliding active indicator can show where selection moved. Keep its target and accessible name stable throughout. [21st.dev animated tabs example](https://docs.21st.dev/%40kuratlielia/components/tabs)

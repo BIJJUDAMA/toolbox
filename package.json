@@ -1,0 +1,25 @@
+{
+  "name": "bijjudama-agent-skills",
+  "version": "1.0.0",
+  "description": "Install frontend design, Apple app design, and software development workflow skills.",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BIJJUDAMA/toolbox.git"
+  },
+  "bin": {
+    "bijjudama-agent-skills": "./bin/install.mjs"
+  },
+  "files": [
+    "bin/",
+    "design-frontend/",
+    "development-workflow/",
+    "apple-design/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
