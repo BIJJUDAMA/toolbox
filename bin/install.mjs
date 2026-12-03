@@ -5,7 +5,15 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
-const skills = ['design-frontend', 'development-workflow', 'apple-design'];
+const skills = [
+  'design-frontend',
+  'design-backend',
+  'development-workflow',
+  'apple-design',
+  'security-audit',
+  'lean',
+  'handoff',
+];
 
 async function exists(path) {
   try {

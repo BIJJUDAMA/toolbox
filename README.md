@@ -1,6 +1,6 @@
 # Toolbox
 
-Three skills for designing interfaces and shipping software changes.
+Skills for interface design, software development, security review, and session handoffs.
 
 ## Install with the Skills CLI
 
@@ -18,16 +18,16 @@ npx skills add BIJJUDAMA/toolbox -g
 
 ### Version-pinned installer
 
-To install Toolbox v1.0.0 directly from the Git tag, run:
+To install Toolbox v1.1.0 directly from the Git tag, run:
 
 ```sh
-npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.0.0 -- bijjudama-agent-skills
+npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.1.0 -- bijjudama-agent-skills
 ```
 
 Add `--global` to install it into `~/.agents/skills/`.
 
 ```sh
-npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.0.0 -- bijjudama-agent-skills --global
+npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.1.0 -- bijjudama-agent-skills --global
 ```
 
 Requires Node.js 20 or later. Pass `--dir PATH` to choose a different skills directory. The installer stops if a skill folder with the same name already exists.
@@ -37,13 +37,20 @@ Requires Node.js 20 or later. Pass `--dir PATH` to choose a different skills dir
 | Skill | What it does |
 | --- | --- |
 | [Design Frontends](design-frontend/SKILL.md) | Design, build, and review adaptive interfaces with component recipes, visual styles, and motion guidance. |
+| [Design Backend](design-backend/SKILL.md) | Design API contracts, databases, scalable services, delivery pipelines, and production AI systems. |
 | [Development Workflow](development-workflow/SKILL.md) | Plan parallel tasks, test during implementation, review changes independently, and verify integrated behavior. |
 | [Apple Design](apple-design/SKILL.md) | Design and improve apps using Apple platform conventions and the official Human Interface Guidelines. |
+| [Security Audit](security-audit/SKILL.md) | Scope a defensive source review, trace security controls, and report findings and coverage gaps. |
+| [Lean](lean/SKILL.md) | Find the smallest complete change, review code quality, and track deliberate shortcuts. |
+| [Handoff](handoff/SKILL.md) | Snapshot a session into a 17-section Markdown document when less than 10% of context remains. |
 
 ## Credits
 
 - Development Workflow adapts material from Jesse Vincent and contributors. [obra/superpowers](https://github.com/obra/superpowers)
 - Apple Design and the Apple guidance in Design Frontends adapt Peilin Wu's original skill. [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill)
+- Security Audit adapts Cloudflare's security audit skill for defensive source review. [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill)
+- Lean adapts Dietrich Gebert's Ponytail skill and its Markdown companion guides. [Ponytail](https://github.com/DietrichGebert/ponytail)
+- Design Backend synthesizes architecture and delivery practices from [Addy Osmani’s Agent Skills](https://github.com/addyosmani/agent-skills), [Om Bharatiya’s AI System Design Guide](https://github.com/ombharatiya/ai-system-design-guide), and [Delivery Loop](https://github.com/jgamaraalv/delivery-loop).
 - The published skills link to Apple's Human Interface Guidelines. The original Apple documentation belongs to Apple Inc. [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
 
-The upstream MIT notices are included in [LICENSE](LICENSE).
+Upstream MIT notices are included with each adapted skill.
