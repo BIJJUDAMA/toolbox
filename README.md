@@ -43,6 +43,7 @@ Requires Node.js 20 or later. Pass `--dir PATH` to choose a different skills dir
 | [Security Audit](security-audit/SKILL.md) | Scope a defensive source review, trace security controls, and report findings and coverage gaps. |
 | [Lean](lean/SKILL.md) | Find the smallest complete change, review code quality, and track deliberate shortcuts. |
 | [Handoff](handoff/SKILL.md) | Snapshot a session into a 17-section Markdown document when less than 10% of context remains. |
+| [Antigravity Method](antigravity-method/SKILL.md) | Delegate scoped engineering tasks and verify results from the Google Antigravity CLI. Requires `agy`. |
 
 ## Credits
 

@@ -18,7 +18,8 @@
     "apple-design/",
     "security-audit/",
     "lean/",
-    "handoff/"
+    "handoff/",
+    "antigravity-method/"
   ],
   "engines": {
     "node": ">=20"
