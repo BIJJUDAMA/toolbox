@@ -16,6 +16,18 @@ For a global install, add `-g`. The destination depends on the agent you select.
 npx skills add BIJJUDAMA/toolbox -g
 ```
 
+### From a checkout
+
+The local installer uses Node.js 20 or later. Select one or more skills by repeating `--skill` or omit it to install them all. Preview the plan before writing files.
+
+```sh
+node bin/install.mjs --global --list
+node bin/install.mjs --skill lean --skill pr-review --dry-run
+node bin/install.mjs --skill lean --skill pr-review
+```
+
+The default target is `.agents/skills` in the current working directory. Use `--global` for `~/.agents/skills` or `--dir PATH` for a specific directory.
+
 ### Version-pinned installer
 
 To install Toolbox v1.2.0 directly from the Git tag, run:
