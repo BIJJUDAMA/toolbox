@@ -3,10 +3,9 @@
 # short-lived artifacts: task briefs, implementer reports, review packages,
 # and the progress ledger. Print the plan directory's absolute path.
 #
-# One directory per plan (.workflow/sdd/<plan-basename>/) so a follow-up
-# plan in the same working tree can never read or overwrite another plan's
-# artifacts. A stale ledger misread as current progress makes controllers
-# skip whole task sequences — plan-scoping removes that failure structurally.
+# Key the workspace by the physical plan path and optional SDD_RUN_ID.
+# Editing the plan in place preserves its workspace. Use a fresh run ID
+# for independent executions of the same plan in one working tree.
 #
 # The workspace lives in the working tree (not under .git/) because Claude Code
 # treats .git/ as a protected path and denies agent writes there — which blocks
@@ -17,7 +16,7 @@
 # Single source of truth for the workspace location, so task-brief and
 # review-package cannot drift to different directories.
 #
-# Usage: sdd-workspace PLAN_FILE
+# Usage: [SDD_RUN_ID=run-id] sdd-workspace PLAN_FILE
 set -euo pipefail
 
 if [ $# -ne 1 ]; then
@@ -28,13 +27,31 @@ fi
 plan=$1
 [ -f "$plan" ] || { echo "no such plan file: $plan" >&2; exit 2; }
 
+# Resolve file symlinks as well as directory aliases, without GNU readlink -f.
+case "$plan" in -*) plan="./$plan" ;; esac
+while [ -L "$plan" ]; do
+  target=$(readlink "$plan")
+  case "$target" in
+    /* | [a-zA-Z]:/*) plan=$target ;;
+    *) plan="$(dirname "$plan")/$target" ;;
+  esac
+done
+parent=$(CDPATH= cd -P -- "$(dirname "$plan")" && pwd -P)
+name=$(basename "$plan")
 slug=$(basename "$plan" .md)
 [ -n "$slug" ] && [ "$slug" != "." ] && [ "$slug" != ".." ] \
   || { echo "cannot derive a workspace name from: $plan" >&2; exit 2; }
 
+# Hash both values as data. Even a run ID containing slashes cannot alter the path.
+key=$(printf '%s\0%s' "$parent/$name" "${SDD_RUN_ID:-}" | git hash-object --stdin)
 root=$(git rev-parse --show-toplevel)
 base="$root/.workflow/sdd"
-dir="$base/$slug"
+dir="$base/${slug:0:48}-${key:0:20}"
 mkdir -p "$dir"
-printf '*\n' > "$base/.gitignore"
-cd "$dir" && pwd
+# Retain any existing ignore rules. Concurrent creators must not truncate them.
+if ! git check-ignore -q -- "$dir/"; then
+  ignore="$base/.gitignore"
+  [ ! -e "$ignore" ] || ignore="$dir/.gitignore"
+  (set -C; printf '*\n' > "$ignore") || [ -f "$ignore" ]
+fi
+cd "$dir" && pwd -P
