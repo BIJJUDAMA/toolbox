@@ -63,13 +63,30 @@ Requires Node.js 20 or later. Pass `--dir PATH` to choose a different skills dir
 | --- | --- |
 | [Design Frontends](design-frontend/SKILL.md) | Design, build, and review adaptive interfaces with component recipes, visual styles, and motion guidance. |
 | [Design Backend](design-backend/SKILL.md) | Design API contracts, databases, scalable services, delivery pipelines, and production AI systems. |
-| [Development Workflow](development-workflow/SKILL.md) | Plan parallel tasks, test during implementation, review changes independently, and verify integrated behavior. |
+| [Development Workflow](development-workflow/SKILL.md) | Trace unfamiliar code, debug regressions, coordinate parallel tasks, verify review evidence and follow requested pushes through CI. |
 | [Apple Design](apple-design/SKILL.md) | Design and improve apps using Apple platform conventions and the official Human Interface Guidelines. |
 | [Security Audit](security-audit/SKILL.md) | Scope a defensive source review, trace security controls, and report findings and coverage gaps. |
 | [Lean](lean/SKILL.md) | Find the smallest complete change, review code quality, and track deliberate shortcuts. |
-| [Handoff](handoff/SKILL.md) | Snapshot a session into a 17-section Markdown document when less than 10% of context remains. |
+| [Handoff](handoff/SKILL.md) | Save a compact or full 17-section session handoff on demand or conditionally below 10% context. |
 | [Antigravity Method](antigravity-method/SKILL.md) | Delegate scoped engineering tasks and verify results from the Google Antigravity CLI. Requires `agy`. |
 | [PR Review](pr-review/SKILL.md) | Review pull requests against contracts, reproduce findings independently, and verify fixes with parallel reviewers. |
+
+## Combining skills
+
+For a multi-step implementation, Development Workflow coordinates the work. Use the relevant design guide for each surface and Lean to keep the change focused. Apply Apple guidance to Apple surfaces. Security Audit can check a specific trust boundary or own a requested audit. PR Review owns the verdict for a pinned PR. Reuse a review only for matching scope, revision, base and independence. Antigravity provides optional authorized delegation. Handoff carries open decisions and verification evidence to the next session.
+
+For example, adding authenticated document retrieval involves backend retrieval and authorization, tests for tenant boundaries and revoked access, then a review of the integrated candidate. A later PR review can reuse matching evidence and inspect the remaining integration and discussion history.
+
+## Examples and verification
+
+- Run the [tenant export example](examples/export/README.md) to follow duplicate submissions, an interrupted worker and revoked access.
+- Try the [import queue](examples/frontend/README.md) with keyboard or touch and compare the screenshots.
+- Use the [workflow ledger](development-workflow/references/run-subagent-workflow/ledger.md) to check dependencies, outstanding reviews and the final revision.
+- Export the [decision pilot](evals/README.md) to compare agent responses across 12 tasks.
+
+From a checkout, run `npm ci`, `npm run validate` and `npm test`. The installer itself uses Node's standard library. Tests exercise the packaged CLI, interrupted upgrades, standalone skill references, workflow helpers and examples. Windows helper tests use Git Bash. The frontend browser check runs separately.
+
+Edit shared Apple material in `apple-design`, run `npm run sync:apple` and commit both copies. The frontend bundle includes a standalone review with relative links. Validation checks for drift and follows the [Agent Skills specification](https://agentskills.io/specification) for required metadata. Handoff also keeps host-specific explicit invocation settings.
 
 ## Credits
 
