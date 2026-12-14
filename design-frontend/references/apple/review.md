@@ -5,6 +5,7 @@ Review the interface against its most important user task, the conventions of it
 ## Establish the scope
 
 - Identify the task, platform, framework, input methods, and supported layouts from the supplied artifacts. State assumptions that affect a finding.
+- Apply Apple conventions to the Apple surface under review. For a shared component, separate host concerns such as back gestures and window controls from behavior shared across platforms.
 - For a screenshot or mockup, report visible issues and label behavior that still needs checking. For source code, trace the relevant screen, shared components, themes, and state changes. Cite file and line locations. When a build is available, verify the flow in the running app.
 - For a narrowly scoped request, inspect the affected component and its immediate context. For a full review, follow an important flow from entry through success, failure, and recovery.
 
@@ -23,6 +24,10 @@ Check the current Apple source before citing a requirement or specific threshold
 - **Navigation and layout.** Make the current location and next action obvious. Check back and dismissal behavior, contextual actions, safe areas, and reflow at supported window sizes. Confirm that resizing or changing layout preserves access to the task and relevant state.
 - **Interactions and states.** Check that controls acknowledge input and that loading, empty, error, success, and cancellation states let people continue or recover. Review destructive actions for appropriate confirmation or undo.
 - **Visual design and copy.** Check hierarchy, alignment, type, spacing, and semantic color across relevant appearances. Keep labels specific to the task. Identify what gives the product its character and where decoration obscures structure or actions.
+
+### Check Dynamic Type on iOS and iPadOS
+
+Open a dense row or form in a compact window. In the running app, use the system setting or [Xcode's Dynamic Type override](https://developer.apple.com/videos/play/wwdc2024/10074/) to move from the default size to the largest accessibility size. Try a long localized label and trigger an error. Verify that the label, value, error, and recovery action remain readable and reachable. If a row clips, let it grow and stack the value below the label. Repeat the task and record the window and text size that exposed the problem. See Apple's [Larger Text testing guidance](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/larger-text-evaluation-criteria).
 
 ## Deliver the requested outcome
 
