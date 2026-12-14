@@ -11,7 +11,8 @@
     "bijjudama-agent-skills": "./bin/install.mjs"
   },
   "scripts": {
-    "validate": "node scripts/validate.mjs",
+    "sync:apple": "node scripts/sync-apple.mjs --write",
+    "validate": "node scripts/validate.mjs && node scripts/sync-apple.mjs",
     "test": "node --test"
   },
   "files": [
