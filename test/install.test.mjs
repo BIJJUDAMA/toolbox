@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -56,7 +56,7 @@ test('preview and install only the named skills in a directory with spaces', t =
 
 test('usage errors and inspection are side effect free', t => {
   const root = project(t);
-  for (const args of [['--dir'], ['--dir', '--global'], ['--dir', '.','--global'],
+  for (const args of [['--dir'], ['--dir', '--global'], ['--dir', '.', '--global'],
     ['--skill'], ['--skill', '../lean'], ['--skill', 'unknown'], ['--bad'], ['--global', '--global']]) {
     assert.equal(run(root, ...args).status, 1, args.join(' '));
   }
@@ -66,3 +66,79 @@ test('usage errors and inspection are side effect free', t => {
   for (const name of expected) assert.ok(result.stdout.includes(name));
   assert.deepEqual(readdirSync(root), []);
 });
+
+test('updates track just the selected skills and preserve local edits and unmanaged folders', t => {
+  const root = project(t);
+  const dest = join(root, '.agents', 'skills');
+  const manifest = join(dest, '.toolbox.json');
+  const initial = run(root, '--skill', 'lean');
+  assert.equal(initial.status, 0, initial.stderr);
+  const added = run(root, '--update', '--skill', 'handoff');
+  assert.equal(added.status, 0, added.stderr);
+  const state = readFileSync(manifest, 'utf8');
+  assert.deepEqual(Object.keys(JSON.parse(state).skills).sort(), ['handoff', 'lean']);
+  assert.match(run(root, '--list', '--skill', 'lean').stdout, /lean \d+\.\d+\.\d+/);
+  const extra = join(dest, 'lean', 'notes.md');
+  writeFileSync(extra, 'keep this');
+  const conflict = run(root, '--update', '--skill', 'pr-review', '--skill', 'lean');
+  assert.match(conflict.stderr, /Local changes/);
+  assert.ok(!existsSync(join(dest, 'pr-review')));
+  assert.match(run(root, '--list', '--skill', 'lean').stdout, /modified/);
+  assert.equal(readFileSync(extra, 'utf8'), 'keep this');
+  mkdirSync(join(dest, 'pr-review'));
+  const adoption = run(root, '--update', '--adopt', '--skill', 'pr-review');
+  assert.match(adoption.stderr, /Unmanaged skill/);
+  assert.equal(readFileSync(manifest, 'utf8'), state);
+});
+
+test('a second writer and recovery both respect a live lock', t => {
+  const root = project(t);
+  const lock = join(root, '.agents', 'skills', '.toolbox-install');
+  mkdirSync(lock, { recursive: true });
+  writeFileSync(join(lock, 'pid'), String(process.pid));
+  assert.match(run(root, '--skill', 'lean').stderr, /in progress/);
+  assert.match(run(root, '--recover').stderr, /still running/);
+  assert.ok(existsSync(lock));
+});
+
+// Interpose only in a disposable child, after one skill has been published
+// and the next original has been backed up. The actual CLI owns all recovery.
+for (const crash of [false, true]) {
+  test(crash ? 'resume rollback after abrupt exit' : 'roll back a partial rename failure', t => {
+    const root = project(t);
+    const dest = join(root, 'skills');
+    assert.equal(run(root, '--dir', dest, '--skill', 'lean').status, 0);
+    const original = readFileSync(join(dest, 'lean', 'SKILL.md'));
+    const manifest = readFileSync(join(dest, '.toolbox.json'));
+    const hook = join(root, 'interrupt.mjs');
+    writeFileSync(hook, `
+      import fs from 'node:fs/promises';
+      import { syncBuiltinESMExports } from 'node:module';
+      import { basename, dirname } from 'node:path';
+      const rename = fs.rename;
+      fs.rename = async (from, to) => {
+        if (basename(dirname(from)) === 'next' && basename(from) === 'lean') {
+          ${crash ? 'process.exit(83)' : 'throw new Error("simulated rename failure")'}
+        }
+        await rename(from, to);
+      };
+      syncBuiltinESMExports();
+    `);
+    const interrupted = spawnSync(process.execPath, [
+      '--import', './interrupt.mjs', cli, '--dir', dest, '--update', '--skill', 'handoff', '--skill', 'lean',
+    ], { cwd: root, encoding: 'utf8' });
+    assert.equal(interrupted.status, crash ? 83 : 1, interrupted.stderr);
+    if (crash) {
+      assert.ok(existsSync(join(dest, 'handoff')));
+      assert.ok(!existsSync(join(dest, 'lean')));
+      const recovery = run(root, '--dir', dest, '--recover');
+      assert.equal(recovery.status, 0, recovery.stderr);
+    } else {
+      assert.match(interrupted.stderr, /simulated rename failure/);
+    }
+    assert.deepEqual(readdirSync(dest).sort(), ['.toolbox.json', 'lean']);
+    assert.deepEqual(readFileSync(join(dest, 'lean', 'SKILL.md')), original);
+    assert.deepEqual(readFileSync(join(dest, '.toolbox.json')), manifest);
+    assert.equal(run(root, '--dir', dest, '--update', '--skill', 'lean').status, 0);
+  });
+}

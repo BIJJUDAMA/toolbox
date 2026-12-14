@@ -1,0 +1,11 @@
+{
+  "design-frontend": "17da896f5e0521347d2ff2bacdd04ae9da03c032d19f7ad253ffb8fec9ae3c4a",
+  "design-backend": "71a5a6e15014b19cea7d03c648905301a0767a6eb0762c069119fe281cbc2779",
+  "development-workflow": "92d5478554788d40dc8a0c8daffb9946e48c1fb646ede8631c2e485d718be17e",
+  "apple-design": "3d227e3d8f003ef8b6ef60c78f160139c81c4a5bcc3ab76ef5a7526933f7002c",
+  "security-audit": "9bd5e2c57eaf683bc95765b8556742ac13e00c6d4b98ca8d7a7f3987fa60ec8f",
+  "lean": "d2aa28e74c883ae76bd33026286f0e5dec066bcfeeb7a3e55ce2bb43837b5d4b",
+  "handoff": "9fd31d824d0608e2e8296c16486fa9ba6edce4a069e0be914103b6d25fb86365",
+  "antigravity-method": "9c450d78d7e10543c21cb29be911fd9a1a43175731bf0dbc6ae03bce893f06b2",
+  "pr-review": "3c64606f373cb9cf7acae4be0a3109fb365fc3a5d0870378a426f0af8a2cbc39"
+}

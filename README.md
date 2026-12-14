@@ -28,6 +28,19 @@ node bin/install.mjs --skill lean --skill pr-review
 
 The default target is `.agents/skills` in the current working directory. Use `--global` for `~/.agents/skills` or `--dir PATH` for a specific directory.
 
+### Managed updates
+
+The installer records each installed version and content fingerprint in `.toolbox.json` inside the destination. A normal install stops on a name conflict. Use `--update` to refresh managed skills or add missing ones. Repeat `--skill` to limit the selection.
+
+```sh
+node bin/install.mjs --global --update --dry-run
+node bin/install.mjs --global --update
+```
+
+For folders installed before version tracking, add `--adopt` to both commands. Adoption requires an exact match with the v1.2.0 distribution after normalizing text line endings. Earlier releases share the same content for the skills they included. Toolbox refuses local edits, links and unknown folders in the selection. Use a separate `--dir` to compare a fresh copy with customizations.
+
+One writer stages the full selection and backs up originals in the destination until the new manifest is in place. A failed replacement rolls back the selection. If the process was interrupted, run `node bin/install.mjs --global --recover` with the same destination option you originally used, then retry. Recovery preserves changed files for inspection if a rollback would overwrite them.
+
 ### Version-pinned installer
 
 To install Toolbox v1.2.0 directly from the Git tag, run:
