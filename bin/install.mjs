@@ -14,6 +14,7 @@ const skills = [
   'lean',
   'handoff',
   'antigravity-method',
+  'pr-review',
 ];
 
 async function exists(path) {

@@ -1,6 +1,6 @@
 {
   "name": "bijjudama-agent-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Install Toolbox skills for design, development, security review, and handoffs.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -19,7 +19,8 @@
     "security-audit/",
     "lean/",
     "handoff/",
-    "antigravity-method/"
+    "antigravity-method/",
+    "pr-review/"
   ],
   "engines": {
     "node": ">=20"

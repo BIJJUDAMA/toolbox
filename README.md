@@ -18,16 +18,16 @@ npx skills add BIJJUDAMA/toolbox -g
 
 ### Version-pinned installer
 
-To install Toolbox v1.1.0 directly from the Git tag, run:
+To install Toolbox v1.2.0 directly from the Git tag, run:
 
 ```sh
-npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.1.0 -- bijjudama-agent-skills
+npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.2.0 -- bijjudama-agent-skills
 ```
 
 Add `--global` to install it into `~/.agents/skills/`.
 
 ```sh
-npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.1.0 -- bijjudama-agent-skills --global
+npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.2.0 -- bijjudama-agent-skills --global
 ```
 
 Requires Node.js 20 or later. Pass `--dir PATH` to choose a different skills directory. The installer stops if a skill folder with the same name already exists.
@@ -44,6 +44,7 @@ Requires Node.js 20 or later. Pass `--dir PATH` to choose a different skills dir
 | [Lean](lean/SKILL.md) | Find the smallest complete change, review code quality, and track deliberate shortcuts. |
 | [Handoff](handoff/SKILL.md) | Snapshot a session into a 17-section Markdown document when less than 10% of context remains. |
 | [Antigravity Method](antigravity-method/SKILL.md) | Delegate scoped engineering tasks and verify results from the Google Antigravity CLI. Requires `agy`. |
+| [PR Review](pr-review/SKILL.md) | Review pull requests against contracts, reproduce findings independently, and verify fixes with parallel reviewers. |
 
 ## Credits
 
