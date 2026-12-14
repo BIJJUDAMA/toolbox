@@ -56,6 +56,23 @@ async function rollback(destination, work, changes) {
   }
 }
 
+const ownerFile = () => 'pid-' + process.pid + '-' + randomUUID();
+
+async function acquire(work) {
+  const pending = work + '-start-' + randomUUID();
+  await mkdir(pending);
+  try {
+    await writeFile(join(pending, ownerFile()), '');
+    // Two contenders can both reach rename, but the winner's directory is
+    // already nonempty and cannot be replaced by the other process.
+    await rename(pending, work);
+  } catch (error) {
+    await rm(pending, { recursive: true });
+    if (!await inspect(work)) throw error;
+    throw new Error('Toolbox install in progress. After an interruption run with --recover.');
+  }
+}
+
 async function finish(work) {
   // Release the lock atomically. A crash during cleanup leaves only a
   // disposable directory, never a half-deleted recovery journal.
@@ -67,7 +84,9 @@ async function finish(work) {
 export async function recover(destination, inventory) {
   const work = join(destination, workName);
   if (!await inspect(work)) throw new Error('No interrupted Toolbox install in ' + destination);
-  const owner = Number(await readFile(join(work, 'pid'), 'utf8'));
+  const markers = (await readdir(work)).filter(name => /^pid-\d+-[\da-f-]{36}$/.test(name));
+  if (markers.length !== 1) throw new Error('Invalid install owner');
+  const owner = Number(markers[0].split('-')[1]);
   if (!Number.isSafeInteger(owner) || owner < 1) throw new Error('Invalid install owner');
   try {
     process.kill(owner, 0);
@@ -75,6 +94,9 @@ export async function recover(destination, inventory) {
   } catch (error) {
     if (error.code !== 'ESRCH') throw error;
   }
+  // Claim this specific abandoned run. A competing recovery or new install
+  // will have a different marker even if the OS recycles a process ID.
+  await rename(join(work, markers[0]), join(work, ownerFile()));
   const journal = join(work, 'changes.json');
   if (await inspect(journal) && !await inspect(join(work, 'committed'))) {
     const changes = JSON.parse(await readFile(journal, 'utf8'));
@@ -93,18 +115,12 @@ export async function recover(destination, inventory) {
 export async function transact(destination, prepare) {
   await mkdir(destination, { recursive: true });
   const work = join(destination, workName);
-  try {
-    await mkdir(work);
-  } catch (error) {
-    if (error.code !== 'EEXIST') throw error;
-    throw new Error('Toolbox install in progress. After an interruption run with --recover.');
-  }
+  await acquire(work);
 
   const next = join(work, 'next');
   const old = join(work, 'old');
   let cleanup = true;
   try {
-    await writeFile(join(work, 'pid'), String(process.pid));
     await mkdir(next);
     await mkdir(old);
     const changes = await prepare(next);
@@ -118,7 +134,11 @@ export async function transact(destination, prepare) {
       for (const { name, before } of changes) {
         const live = join(destination, name);
         if (await fingerprint(live) !== before) throw new Error('Destination changed at ' + live);
-        if (before !== null) await rename(live, join(old, name));
+        if (before !== null) {
+          const saved = join(old, name);
+          await rename(live, saved);
+          if (await fingerprint(saved) !== before) throw new Error('Destination changed at ' + live);
+        }
         await rename(join(next, name), live);
       }
       await writeFile(join(work, 'committed'), '');

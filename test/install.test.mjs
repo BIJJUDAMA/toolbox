@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -95,10 +96,69 @@ test('a second writer and recovery both respect a live lock', t => {
   const root = project(t);
   const lock = join(root, '.agents', 'skills', '.toolbox-install');
   mkdirSync(lock, { recursive: true });
-  writeFileSync(join(lock, 'pid'), String(process.pid));
+  writeFileSync(join(lock, 'pid-' + process.pid + '-' + randomUUID()), '');
   assert.match(run(root, '--skill', 'lean').stderr, /in progress/);
   assert.match(run(root, '--recover').stderr, /still running/);
   assert.ok(existsSync(lock));
+});
+
+function runWithHook(root, source, ...args) {
+  writeFileSync(join(root, 'interrupt.mjs'), `
+    import fs from 'node:fs/promises';
+    import { syncBuiltinESMExports } from 'node:module';
+    import { basename, dirname, join } from 'node:path';
+    const { rename, writeFile } = fs;
+    ${source}
+    syncBuiltinESMExports();
+  `);
+  return spawnSync(process.execPath, ['--import', './interrupt.mjs', cli, ...args],
+    { cwd: root, encoding: 'utf8' });
+}
+
+test('an exit while recording ownership never publishes an ownerless lock', t => {
+  const root = project(t);
+  const interrupted = runWithHook(root, `
+    fs.writeFile = async (path, ...args) => {
+      if (basename(path).startsWith('pid')) process.exit(83);
+      return writeFile(path, ...args);
+    };
+  `, '--skill', 'lean');
+  assert.equal(interrupted.status, 83);
+  const retry = run(root, '--skill', 'lean');
+  assert.equal(retry.status, 0, retry.stderr);
+});
+
+test('a delayed recovery cannot take over a new owner', t => {
+  const root = project(t);
+  const work = join(root, '.agents', 'skills', '.toolbox-install');
+  mkdirSync(work, { recursive: true });
+  const exited = spawnSync(process.execPath, ['-e', '']);
+  writeFileSync(join(work, 'pid-' + exited.pid + '-' + randomUUID()), '');
+  const competing = 'pid-' + process.pid + '-' + randomUUID();
+  const result = runWithHook(root, `
+    fs.rename = async (from, to) => {
+      if (basename(from).startsWith('pid-')) await rename(from, join(dirname(from), '${competing}'));
+      await rename(from, to);
+    };
+  `, '--recover');
+  assert.equal(result.status, 1);
+  assert.ok(existsSync(join(work, competing)));
+});
+
+test('an edit racing the backup rename is restored with the original', t => {
+  const root = project(t);
+  assert.equal(run(root, '--skill', 'lean').status, 0);
+  const result = runWithHook(root, `
+    fs.rename = async (from, to) => {
+      if (basename(dirname(to)) === 'old' && basename(from) === 'lean') {
+        await writeFile(join(from, 'notes.md'), 'last second change');
+      }
+      await rename(from, to);
+    };
+  `, '--skill', 'lean', '--update');
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /changed/);
+  assert.equal(readFileSync(join(root, '.agents', 'skills', 'lean', 'notes.md'), 'utf8'), 'last second change');
 });
 
 // Interpose only in a disposable child, after one skill has been published
@@ -110,23 +170,14 @@ for (const crash of [false, true]) {
     assert.equal(run(root, '--dir', dest, '--skill', 'lean').status, 0);
     const original = readFileSync(join(dest, 'lean', 'SKILL.md'));
     const manifest = readFileSync(join(dest, '.toolbox.json'));
-    const hook = join(root, 'interrupt.mjs');
-    writeFileSync(hook, `
-      import fs from 'node:fs/promises';
-      import { syncBuiltinESMExports } from 'node:module';
-      import { basename, dirname } from 'node:path';
-      const rename = fs.rename;
+    const interrupted = runWithHook(root, `
       fs.rename = async (from, to) => {
         if (basename(dirname(from)) === 'next' && basename(from) === 'lean') {
           ${crash ? 'process.exit(83)' : 'throw new Error("simulated rename failure")'}
         }
         await rename(from, to);
       };
-      syncBuiltinESMExports();
-    `);
-    const interrupted = spawnSync(process.execPath, [
-      '--import', './interrupt.mjs', cli, '--dir', dest, '--update', '--skill', 'handoff', '--skill', 'lean',
-    ], { cwd: root, encoding: 'utf8' });
+    `, '--dir', dest, '--update', '--skill', 'handoff', '--skill', 'lean');
     assert.equal(interrupted.status, crash ? 83 : 1, interrupted.stderr);
     if (crash) {
       assert.ok(existsSync(join(dest, 'handoff')));
