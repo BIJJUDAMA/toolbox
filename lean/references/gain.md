@@ -1,6 +1,6 @@
 # Lean Gain
 
-Display this scoreboard when invoked. One-shot: do NOT change mode, write flag
+Label the scoreboard as upstream Ponytail results when invoked. For a Toolbox comparison, use paired trials on identical tasks and model settings. Report acceptance failures before comparing diff sizes, time or tokens on successful pairs. One-shot: do NOT change mode, write flag
 files, or persist anything.
 
 The figures are the published agentic benchmark of the original skill: headless Claude
