@@ -13,3 +13,19 @@ This example combines the [API contract](../backend/interfaces.md), [database](.
 **Scale.** Measure typical and large export sizes, peak submission rate, and time to completion. Cap per-tenant queued and concurrent work and bound storage. Keep the request path fast and scale worker capacity from arrival rate and queue age. Define archive retention and storage cost and compare them against measured volume.
 
 **Verification and rollout.** Check duplicate and conflicting requests, wrong tenant, lost worker after upload, permission changes, expired download, old and new worker versions, and recovery after rollback. Include an integration test for the business-row and outbox commit. Observe queue age, stuck jobs, terminal failures, and cleanup backlog before expanding traffic.
+
+## Choose the smallest reliable path
+
+| Decision | Starting point | What would change it |
+| --- | --- | --- |
+| Dispatch | Poll committed outbox rows when one worker group and the database can sustain the load. Claim a small ordered batch with [`FOR UPDATE SKIP LOCKED`](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE), update the lease and commit before doing I/O. Track oldest age because locked rows can be skipped. | If polling competes with user queries or several consumers need independent replay, relay to a broker. Keep the [transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) and deduplicate redelivery. |
+| Snapshot | Persist immutable record versions selected at submission. Verify current permission to read every version before publication and download. | If history is unavailable, budget for private snapshot copies or explicitly offer execution-time data. A timestamp alone cannot recreate overwritten rows. |
+| Access | Check authorization on every streamed download when immediate revocation matters. | Signed links can reduce application bandwidth when the product accepts a defined window of continued access. Test an already issued link after revocation. |
+
+## Reproduce ambiguous outcomes
+
+1. Submit the same tenant, actor and key over two independent connections with differently ordered IDs. Verify a single job and outbox event, then retry a changed set and expect a conflict. Force an outbox insert failure and check that neither row committed. Return [HTTP 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) with a status URL only after commit.
+2. Stop the first worker after private upload. Let its lease expire and reclaim the job with a new attempt number. Publish only through a conditional update matching job, running state, current attempt and unexpired lease. An old completion must affect zero rows. Verify that cleanup preserves the winning object.
+3. Revoke access before claim, during upload and after completion. Try status and download as the original actor, another actor and another tenant. Verify denial through the public endpoint and confirm private objects have no public route.
+
+Use the same workload for [capacity and rollback](worker-operations.md) and [database recovery](../backend/postgres-recovery.md). Preserve the revision, entry point, data shape and observed results.

@@ -1,6 +1,6 @@
 ---
 name: design-backend
-description: Design, build, and review backend systems. Use for API and event contracts, database schemas and migrations, distributed architecture and scalability, reliability, CI/CD, retrieval, agent backends, and real-time voice.
+description: Design, build, and review backend systems. Use for API and event contracts, database schemas and migrations, PostgreSQL recovery, queues, Docker resource limits, latency incidents, distributed architecture and scalability, reliability, CI/CD, retrieval, agent backends, and real-time voice.
 ---
 
 # Design Backend
@@ -13,10 +13,12 @@ Start with the user-visible operation, current entry points, system boundaries, 
 | --- | --- |
 | Service boundaries, availability, load, capacity, consistency | [System design and scalability](references/architecture/system-design.md) |
 | Queries, constraints, indexing, migration, data recovery | [Database design](references/backend/databases.md) |
+| PostgreSQL migration, mixed writers, restore drills | [PostgreSQL migration and recovery](references/backend/postgres-recovery.md) |
 | REST, RPC, GraphQL, events, webhooks, and compatibility | [API contracts](references/backend/interfaces.md) |
 | Jobs, streams, retries, outbox, and event ordering | [Async processing](references/backend/async-processing.md) |
 | Identity, data boundaries, and service authorization | [Backend security](references/backend/security.md) |
 | SLOs, telemetry, overload, and continuity | [Reliability and operations](references/architecture/reliability.md) |
+| Queue capacity, Docker limits, latency diagnosis and rollback | [Worker capacity and incidents](references/architecture/worker-operations.md) |
 | Implementation, review, pipeline, rollout, and rollback | [Delivery and CI/CD](references/backend/delivery.md) |
 | Retrieval, search, ingestion, document intelligence | [Retrieval and data](references/ai/retrieval.md) |
 | Tool use, approvals, durable state, and recovery | [Agent systems](references/ai/agents.md) |
