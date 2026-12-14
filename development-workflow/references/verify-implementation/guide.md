@@ -1,5 +1,9 @@
 # Verify Implementation
 
+Verify the exact integrated revision or fixed patch. Compare its full diff with the original requirements and baseline. Confirm the user's unrelated edits remain intact. Exercise the normal entry point, its failure and recovery behavior, and compatibility with existing features. Check the independent integrated verdict against that same revision.
+
+For requested commits or pushes, follow [delivery and remote verification](delivery.md). Report local checks, remote state and CI results separately.
+
 ## Overview
 
 **Core principle:** Evidence before claims, always.
@@ -76,7 +80,7 @@ Skip any step = lying, not verifying
 
 **Regression tests (TDD Red-Green):**
 ```
-✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
+✅ Run against an isolated baseline (expected failure) → Run against the candidate (pass)
 ❌ "I've written a regression test" (without red-green verification)
 ```
 

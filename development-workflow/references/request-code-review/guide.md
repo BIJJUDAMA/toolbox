@@ -1,8 +1,8 @@
 # Request Code Review
 
-Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history.
+For an implementation, arrange an independent review of each candidate. Delegate only when authorized. If an independent reviewer is unavailable, continue the authorized work, run local checks and leave the gate pending. For a review-only request, inspect the requested scope yourself and return findings. A reviewer does not launch a second review team.
 
-**Core principle:** Review early, review often.
+Reuse a completed review when it covers the same requirements, scope, base, candidate and independence criteria. For PR history and threads, use `pr-review` when available. For a defensive source audit, use `security-audit` when available. Give specialists the relevant boundary and fold their evidence into the main review. A narrow pass leaves other paths open. Keep the final integrated review of cross-task behavior.
 
 ## When to Request Review
 
@@ -22,54 +22,32 @@ Dispatch a code reviewer subagent to catch issues before they cascade. The revie
 
 Use the base captured before implementation. For an uncommitted candidate, supply a fixed patch including new files and the exact baseline it applies to.
 
-**2. Dispatch code reviewer subagent:**
+**2. Brief the independent reviewer.**
 
-Dispatch a dedicated subagent who did not implement or fix the candidate. Supply the full diff and fill the template at [code-reviewer.md](code-reviewer.md). Ask them to inspect actual code and callers in addition to evaluating test evidence.
+Select a dedicated reviewer who did not implement or fix the candidate. In an authorized subagent workflow, use a fresh read-only reviewer. Supply the full diff and fill the template at [code-reviewer.md](code-reviewer.md). Ask them to inspect actual code and callers in addition to evaluating test evidence. Give them the task context without forwarding private session history.
 
 **Placeholders:**
-- `{DESCRIPTION}` - Brief summary of what you built
-- `{PLAN_OR_REQUIREMENTS}` - What it should do
-- `{BASE_SHA}` - Starting commit
-- `{HEAD_SHA}` - Ending commit
+- `[DESCRIPTION]` - Brief summary of what you built
+- `[PLAN_OR_REQUIREMENTS]` - What it should do
+- `[BASE_SHA]` - Starting commit
+- `[HEAD_SHA]` - Ending commit
 
 **3. Act on feedback:**
 - Fix Critical issues immediately
 - Fix Important issues before proceeding
 - Note Minor issues for later
 - Push back if reviewer is wrong (with reasoning)
+- After a fix, rerun the affected checks and request [independent re-review](../run-subagent-workflow/re-review-prompt.md) on the revised candidate. Record the verdict against the actual base and candidate.
 
 ## Example
 
-```
-[Just completed Task 2: Add verification function]
-
-You: Let me request code review before proceeding.
-
-BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | awk '{print $1}')
-HEAD_SHA=$(git rev-parse HEAD)
-
-[Dispatch code reviewer subagent]
-  DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
-  PLAN_OR_REQUIREMENTS: Task 2 from docs/plans/deployment-plan.md
-  BASE_SHA: a7981ec
-  HEAD_SHA: 3df7661
-
-[Subagent returns]:
-  Strengths: Clean architecture, real tests
-  Issues:
-    Important: Missing progress indicators
-    Minor: Magic number (100) for reporting interval
-  Assessment: Ready to proceed
-
-You: [Fix progress indicators]
-[Continue to Task 3]
-```
+For a task adding an index repair function, send the requirements, the base saved before implementation and the pinned candidate. The reviewer finds that retrying an interrupted repair duplicates entries. Reproduce the failure and return it to the implementer. After the fix, provide the reviewer with both the fix diff and the full revised range. Record the new verdict and retry test before accepting dependent work.
 
 ## Common Rationalizations
 
 | Excuse | Reality |
 |--------|---------|
-| "I'll just review the diff myself instead of dispatching a reviewer" | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
+| "I can approve my own fix" | A self-check can find defects. Only an independent reviewer can close the gate. |
 | "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
 
 ## Red Flags
