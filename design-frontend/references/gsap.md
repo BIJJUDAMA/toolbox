@@ -1,6 +1,6 @@
 # GSAP choreography on the web
 
-Use GSAP timelines for coordinated component states and register ScrollTrigger for scroll-driven animation. Keep native scrolling, anchors, keyboard navigation, and back/forward restoration. Render meaningful HTML and usable controls before animation initializes. Initialize client-side after mounting. In React scope setup and teardown to the component lifecycle. [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) and [GSAP matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/)
+Use GSAP timelines when several elements share a playhead. Register [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) for scroll-driven scenes. If the project already handles the sequence, extend that implementation. Keep native scrolling, anchors, keyboard navigation, and back/forward restoration. Render meaningful HTML and usable controls before animation initializes. Initialize client-side after mounting. In React scope setup and teardown to the component lifecycle.
 
 ## Choose a scene by content
 
@@ -47,4 +47,9 @@ export function mountReveal(section) {
 }
 ```
 
-Give the decorative rule pointer-events: none and hide it from assistive technology. Invoke the returned cleanup on unmount. Media reversion also restores the static state on a preference change. This discrete reveal reverses when scrolling backward past its start. For continuous backscroll use a single timeline with scrub and calibrated start/end positions. After an asynchronous layout change affects measured bounds, refresh ScrollTrigger after layout settles. Keep transforms and opacity on small, bounded layers and profile complex masks on a target device.
+Give the decorative rule `pointer-events: none` and hide it from assistive technology. This discrete reveal reverses when scrolling backward past its start. For continuous backscroll use a single timeline with scrub and calibrated start/end positions.
+
+## Check the lifecycle
+
+- Invoke the returned cleanup on unmount. [GSAP matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/) reverts the animations and triggers created in its callback when the query stops matching. For pinned scenes include the minimum usable width and height in the query. Verify that shrinking the viewport or switching on reduced motion releases the pin and removes its spacer.
+- If late content changes measured bounds, call [`ScrollTrigger.refresh()`](https://gsap.com/docs/v3/Plugins/ScrollTrigger/static.refresh()/) once after layout settles. Remount the route and check for duplicate triggers. Keep transforms and opacity on small, bounded layers and [profile complex masks](qa.md#measure-a-changed-interaction) on a target device.

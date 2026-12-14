@@ -4,7 +4,7 @@ Size the interface from available window space and content. Test compact touch, 
 
 | Surface | Implementation and verification |
 | --- | --- |
-| Browser, PWA, embedded web view | Semantic HTML, keyboard and pointer paths, touch alternatives, zoom and responsive text. Use GSAP for DOM animation and ScrollTrigger for scroll scenes. |
+| Browser, PWA, embedded web view | Semantic HTML, keyboard and pointer paths, touch alternatives, zoom and responsive text. Follow the [motion guide](motion.md) for CSS feedback, GSAP choreography and ScrollTrigger scenes. |
 | iOS, iPadOS, macOS | Use SwiftUI, UIKit, or AppKit components and native animations. Test VoiceOver, text sizing, Reduce Motion, keyboard shortcuts and window behavior where relevant. Consult the [bundled platform review](apple/review.md). |
 | Android | Use Compose or the existing view system. Test system back, TalkBack, font scaling, fold posture, and window resizing. Use native transitions and accessibility settings. |
 | Flutter or React Native | Use the framework's semantics, gestures and animations. Verify both host platforms, text scaling, interruptions, and restoration. [Flutter adaptive UI](https://docs.flutter.dev/ui/adaptive-responsive) and [React Native accessibility](https://reactnative.dev/docs/accessibility) |

@@ -2,7 +2,13 @@
 
 ## Choose a behavior
 
-Use motion for feedback, spatial continuity, state transitions, or storytelling. On the web, use [GSAP and ScrollTrigger](gsap.md) for choreography and a velocity-aware primitive for direct manipulation. On native platforms, use the host framework's animation system. Assign each animated property one owner.
+Use motion for feedback, spatial continuity, state transitions, or storytelling. Reuse the current stack and assign each animated property one owner. A CSS transition can handle a pressed icon or focus treatment. Choose [GSAP and ScrollTrigger](gsap.md) for coordinated timelines and scroll scenes, a velocity-aware primitive for direct manipulation, and the host framework's animation system for native screens.
+
+## Pointer, touch, and scroll
+
+- Keep actions visible and operable by tap and keyboard. Gate decorative hover effects with [`@media (hover: hover)`](https://www.w3.org/TR/mediaqueries-4/#hover). A wide screen may still use touch. Keep the hit area fixed and change the inner glyph on press.
+- If hover opens extra content, expose it on focus and provide a tap path. Let the pointer enter the content, keep it open while in use, and let people dismiss an obscuring overlay with Escape. See [Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html).
+- Start with a complete, scrollable layout. Enable nonessential travel, parallax, and pinning only when [motion preferences](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) and available space allow. Test a short landscape window, a quick flick followed by reversal, and a preference change mid-scene. The next action must stay reachable.
 
 ## Gesture handoff
 

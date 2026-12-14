@@ -1,6 +1,6 @@
 ---
 name: design-frontend
-description: Design, build, review, and improve frontends for web, native mobile, tablet, and desktop. Use for product sites, portfolios, commerce, dashboards, app flows, and UI reviews. Covers task hierarchy, adaptive components, Apple platform conventions, GSAP ScrollTrigger, native motion, and accessible microinteractions.
+description: Design, build, review, and improve frontends for web, native mobile, tablet, and desktop. Use for product sites, portfolios, commerce, dashboards, app flows, and UI reviews. Covers task hierarchy, adaptive components, light and dark themes, Apple platform conventions, GSAP ScrollTrigger, CSS and native motion, and accessible microinteractions.
 ---
 
 # Design Frontends
@@ -25,7 +25,7 @@ Map the user's order of operations before arranging the screen. Identify the ent
 | Press, selection, directional and status feedback | [Icons and microinteractions](references/components/icons.md) |
 | Keyboard, focus, control names, motion and contrast preferences | [Accessibility checks](references/qa.md#accessibility-checks) |
 
-Design feedback alongside each interactive state. Specify its trigger, changing element, exit or interruption, and reduced-motion equivalent. On web frontends use GSAP as the primary animation engine and ScrollTrigger for scroll-driven scenes. Apply [GSAP choreography](references/gsap.md) when building these interactions. On native surfaces implement the same intent with the platform's animation and gesture APIs. Use [device and input guidance](references/devices.md) for adaptive layouts.
+For each interaction, name the trigger, feedback, interruption path, and reduced-motion state. Follow the project's existing motion system. Use CSS for simple web feedback, [GSAP timelines and ScrollTrigger](references/gsap.md) for expressive sequences and scroll scenes, and platform animation and gesture APIs on native surfaces. Use [device and input guidance](references/devices.md) for adaptive layouts.
 
 ## Choose a visual style
 
@@ -45,11 +45,12 @@ When the brief names a style, load its guide directly. Otherwise use the visual 
 - When the brief has no matching style, derive the visual direction from the product. Load a preset only when it fits. A selected preset guides palette, typography, geometry, and texture. The brief, existing design system, and accessibility needs govern the implementation.
 - For drag, flick, interruptible transitions, scroll choreography, or translucent interaction layers, use [Motion and materials](references/motion.md).
 - Before shipping a web build or redesign, use the relevant checks in [Web QA](references/qa.md).
-- For screenshots, mockups, code audits, or native design improvements, use the bundled [Apple review workflow](references/apple/review.md). Look up specific controls in the local [HIG index](references/apple/hig-lookup.md). Use the [code audit](references/apple/code-audit.md) for Apple Pay, Liquid Glass, or adaptive layout checks. Cite the observed location, user impact, and concrete fix. Verify current guidance before citing a platform requirement.
+- For Apple platform screens, mockups, code audits, or a requested HIG review, use the bundled [Apple review workflow](references/apple/review.md). Look up specific controls in the local [HIG index](references/apple/hig-lookup.md). Use the [code audit](references/apple/code-audit.md) for Apple Pay, Liquid Glass, or adaptive layout checks. Cite the observed location, user impact, and concrete fix. Verify current guidance before citing a platform requirement.
 
 ## Plan and build
 
 - Choose a compact set of color, type, spacing, and shape roles. Set the density and motion to suit the task. Give the work a recognizable product-specific detail when the brief warrants it.
+- Map surfaces, text, accents, focus, and status colors to the project's theme tokens. Check the same task in each supported appearance, including menus, native controls, icons, and errors. Preserve explicit theme choices when the system appearance changes.
 - Make the main action and information hierarchy clear. For marketing pages, let the opening viewport establish the product and primary action. Use grids, borders, and cards where they communicate relationships. Plan narrow layouts explicitly.
 - Use the project's framework and component system. Keep client-side motion scoped to its owning screen or component. Check dependencies before importing them.
 - Use real product imagery, a working preview, approved assets, or clearly labeled sample content. Write labels that describe the action. Keep usage claims, social proof, and metrics tied to evidence.
