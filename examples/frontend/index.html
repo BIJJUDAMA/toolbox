@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Import queue · Spool</title>
+  <link rel="stylesheet" href="queue.css">
+  <script>
+    if (new URLSearchParams(location.search).has("before")) {
+      document.querySelector("link[rel=stylesheet]").disabled = true;
+    }
+  </script>
+  <script src="queue.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong>
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+        <path d="M3 14v4m6-9v14m7-20v26m7-20v14m6-9v4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      Spool
+    </strong>
+    <label>Theme
+      <select id="theme" disabled>
+        <option value="light dark">System</option>
+        <option>Light</option>
+        <option>Dark</option>
+      </select>
+    </label>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>Import queue</h1>
+      <p role="status">3 of 4 imported</p>
+    </div>
+    <ul aria-label="Recordings">
+      <li class="dawn">
+        <div class="track">
+          <div>
+            <h2>Dawn chorus.wav</h2>
+            <span>03:42 · 64 MB</span>
+          </div>
+          <strong>Duplicate name</strong>
+        </div>
+        <form novalidate hidden>
+          <p id="hint">This name is already in your library. Rename the copy to keep both recordings.</p>
+          <label for="name">New name</label>
+          <div class="controls">
+            <div class="field">
+              <input id="name" value="Dawn chorus 2" maxlength="60" required aria-describedby="hint error">
+              <span>.wav</span>
+            </div>
+            <button>Import copy</button>
+          </div>
+          <p id="error" role="alert"></p>
+        </form>
+        <button id="undo" hidden>Undo import</button>
+      </li>
+      <li class="tide">
+        <div class="track">
+          <div>
+            <h2>Tide pools.wav</h2>
+            <span>01:16 · 22 MB</span>
+          </div>
+          <strong>Imported</strong>
+        </div>
+      </li>
+      <li class="pines">
+        <div class="track">
+          <div>
+            <h2>Wind in the pines.wav</h2>
+            <span>04:08 · 71 MB</span>
+          </div>
+          <strong>Imported</strong>
+        </div>
+      </li>
+      <li class="night">
+        <div class="track">
+          <div>
+            <h2>Night ferry.wav</h2>
+            <span>02:32 · 44 MB</span>
+          </div>
+          <strong>Imported</strong>
+        </div>
+      </li>
+    </ul>
+    <noscript>Enable JavaScript to rename a recording or change the theme.</noscript>
+  </main>
+  <footer>Demo library · Reload to reset the sample recordings.</footer>
+</body>
+</html>
