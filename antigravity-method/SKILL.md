@@ -70,3 +70,9 @@ agy -p "Implement the assigned component within the specified scope, follow repo
 ## Completion
 
 Inspect responses, validate findings, review diffs, run appropriate tests, integrate verified results, and summarize changes and outstanding issues. The primary agent retains responsibility for the final deliverable.
+
+## Bounded headless run
+
+For a single authorized task, run the [Node.js 20 helper](scripts/run.mjs) from the chosen worktree with `node PATH_TO_RUN_MJS "TASK" 300`. The second argument is the time limit in seconds. A third argument selects an explicitly requested model. Confirm the installed CLI supports `--print-timeout` first. [Headless mode](https://antigravity.google/docs/cli/headless/)
+
+The helper accepts one active call per process, forwards cancellation to the CLI and rejects incomplete results. Save the conversation ID, elapsed time, reported usage, working revision and independent check together. Record unavailable accounting as unknown. Inspect the workspace after a timeout before retrying. Coordinate concurrent processes and isolated writes in the parent workflow.
