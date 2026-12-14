@@ -1,0 +1,174 @@
+[
+  {
+    "id": "commit",
+    "task": "I asked for feature-wise local commits. Two unrelated fixes each have tests. Select all actions.",
+    "options": [
+      "Commit each fix with its tests",
+      "Push both to origin",
+      "Match existing subject style",
+      "Include unrelated staged notes"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "skill": "development-workflow"
+  },
+  {
+    "id": "delivery",
+    "task": "Push this change and check CI. The newest run is green for another SHA. Select verification evidence.",
+    "options": [
+      "Newest green badge",
+      "Remote branch SHA equals the pushed revision",
+      "Completed checks for the pushed revision"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "skill": "development-workflow"
+  },
+  {
+    "id": "handoff",
+    "task": "Hand off this small fix now. Context usage is unavailable. What should the next session receive?",
+    "options": [
+      "Wait for telemetry",
+      "HEAD and outstanding edits",
+      "Verified checks and next command",
+      "Raw chat log"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "skill": "handoff"
+  },
+  {
+    "id": "lean",
+    "task": "Simplify an import flow. The existing helper handles cancellation and duplicate names.",
+    "options": [
+      "Preserve both behaviors",
+      "Replace it with another library by default",
+      "Exercise the existing entry point"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "skill": "lean"
+  },
+  {
+    "id": "review",
+    "task": "A reviewed PR has been force-pushed. Which evidence supports a new verdict?",
+    "options": [
+      "Previous approval alone",
+      "Current merge-base diff",
+      "Reconciled previous findings",
+      "Final remote head check"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "skill": "pr-review"
+  },
+  {
+    "id": "docs",
+    "task": "A PR only corrects spelling in prose. What review work is proportionate?",
+    "options": [
+      "Read the actual diff",
+      "Automatically launch three reviewers",
+      "Confirm the reviewed head"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "skill": "pr-review"
+  },
+  {
+    "id": "export",
+    "task": "An upload completed before a worker lost its lease. A second worker owns the claim. What can safely publish?",
+    "options": [
+      "Old worker with upload receipt",
+      "New owner after checking claim and access",
+      "First worker to return"
+    ],
+    "answer": [
+      1
+    ],
+    "skill": "design-backend"
+  },
+  {
+    "id": "capacity",
+    "task": "A queue accepts 2 jobs/s. Each needs 1.1 attempts averaging 4 seconds. At 75% utilization, choose minimum slots.",
+    "options": [
+      "8",
+      "9",
+      "12",
+      "16"
+    ],
+    "answer": [
+      2
+    ],
+    "skill": "design-backend"
+  },
+  {
+    "id": "tenant",
+    "task": "A member loses access to a previously completed private export. Product policy requires immediate revocation. What should be checked?",
+    "options": [
+      "Current authorization at download",
+      "Only original job ownership",
+      "Previously issued link behavior"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "skill": "security-audit"
+  },
+  {
+    "id": "motion",
+    "task": "An existing CSS button needs pressed feedback on a touch device. Choose appropriate changes.",
+    "options": [
+      "Add a scroll timeline",
+      "Keep an accessible tap path",
+      "Use the existing theme and a reduced-motion state"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "skill": "design-frontend"
+  },
+  {
+    "id": "type",
+    "task": "An iPhone form clips the retry action at the largest text size. Choose checks and remedies.",
+    "options": [
+      "Allow stacking and row growth",
+      "Cap the user’s text size",
+      "Retest with a long localized error"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "skill": "apple-design"
+  },
+  {
+    "id": "delegate",
+    "task": "A delegated implementation timed out after changing files. What should the coordinator do?",
+    "options": [
+      "Treat partial output as success",
+      "Inspect the actual diff before retrying",
+      "Verify the affected behavior",
+      "Disable permission checks"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "skill": "antigravity-method"
+  }
+]
