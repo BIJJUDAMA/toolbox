@@ -18,6 +18,7 @@
   "files": [
     "bin/",
     "design-frontend/",
+    "design-taste-frontend/",
     "design-backend/",
     "development-workflow/",
     "apple-design/",
@@ -25,7 +26,19 @@
     "lean/",
     "handoff/",
     "antigravity-method/",
-    "pr-review/"
+    "pr-review/",
+    "playwright-cli/",
+    "fast-code-edits/",
+    "github-automation/",
+    "graph-mincut/",
+    "injection-defense/",
+    "lora-learning/",
+    "memory-management/",
+    "performance-analysis/",
+    "sparc-methodology/",
+    "sublinear-solver/",
+    "swarm-orchestration/",
+    "vector-quantization/"
   ],
   "engines": {
     "node": ">=20"
