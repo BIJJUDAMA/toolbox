@@ -26,7 +26,7 @@ node bin/install.mjs --skill lean --skill pr-review --dry-run
 node bin/install.mjs --skill lean --skill pr-review
 ```
 
-The default target is `.agents/skills` in the current working directory. Use `--global` for `~/.agents/skills` or `--dir PATH` for a specific directory.
+The default target is `.agents/skills` in the current working directory. Use `--global` for `~/.agents/skills` or `--dir PATH` for a specific directory (for example, `--dir ~/.gemini/skills` for Antigravity / Gemini CLI).
 
 ### Managed updates
 
@@ -43,16 +43,16 @@ One writer stages the full selection and backs up originals in the destination u
 
 ### Version-pinned installer
 
-To install Toolbox v1.2.0 directly from the Git tag, run:
+To install Toolbox v1.4.0 directly from the Git tag, run:
 
 ```sh
-npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.2.0 -- bijjudama-agent-skills
+npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.4.0 -- bijjudama-agent-skills
 ```
 
-Add `--global` to install it into `~/.agents/skills/`.
+Add `--global` to install it into `~/.agents/skills/`, or `--dir ~/.gemini/skills` for Antigravity / Gemini CLI.
 
 ```sh
-npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.2.0 -- bijjudama-agent-skills --global
+npx --yes --allow-git=root --package=git+https://github.com/BIJJUDAMA/toolbox.git#v1.4.0 -- bijjudama-agent-skills --global
 ```
 
 Requires Node.js 20 or later. Pass `--dir PATH` to choose a different skills directory. The installer stops if a skill folder with the same name already exists.
@@ -137,6 +137,17 @@ args = ["-y", "chrome-devtools-mcp@latest", "--no-usage-statistics"]
 [mcp_servers.ruflo]
 command = "npx"
 args = ["-y", "ruflo@latest", "mcp", "start"]
+```
+
+### Install in Antigravity CLI (`agy`)
+
+```sh
+agy mcp add context7 https://mcp.context7.com/mcp
+agy mcp add exa https://mcp.exa.ai/mcp
+agy mcp add grep https://mcp.grep.app
+agy mcp add serena -- uvx --from git+https://github.com/oraios/serena serena start-mcp-server --project-from-cwd
+agy mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest --no-usage-statistics
+agy mcp add ruflo -- npx -y ruflo@latest mcp start
 ```
 
 ## Examples and verification
