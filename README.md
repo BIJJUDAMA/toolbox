@@ -150,6 +150,36 @@ agy mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest --no-usage-stat
 agy mcp add ruflo -- npx -y ruflo@latest mcp start
 ```
 
+Or add them directly to `~/.gemini/config/mcp_config.json` (or `.agents/mcp_config.json` for a workspace; use `serverUrl` instead of `url` if an older Antigravity IDE build requires it):
+
+```json
+{
+  "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "exa": {
+      "url": "https://mcp.exa.ai/mcp"
+    },
+    "grep": {
+      "url": "https://mcp.grep.app"
+    },
+    "serena": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server", "--project-from-cwd"]
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest", "--no-usage-statistics"]
+    },
+    "ruflo": {
+      "command": "npx",
+      "args": ["-y", "ruflo@latest", "mcp", "start"]
+    }
+  }
+}
+```
+
 ## Examples and verification
 
 - Run the [tenant export example](examples/export/README.md) to follow duplicate submissions, an interrupted worker and revoked access.
